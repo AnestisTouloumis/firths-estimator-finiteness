@@ -21,11 +21,13 @@ result in the paper (for example "Table S3 and Section S2.7: roots, brglm2 and l
 | `sim/stage3_cauchit.R` | upper tail of cauchit estimation errors and rare-event Wald diagnostics (§7 and Section S5) | a minute or two; needs the raw replicates | base R |
 | `sim/test_distinct.R` | test of the rule that merges duplicate candidate roots in the simulation | seconds | brglm2, detectseparation |
 
-`results/` holds the simulation summaries (`main/`, `rare/`, `bias_n/`, `sensitivity/`) written by
-`sim/sim_summarise.R`, with the `sessionInfo()` output of each run, so that §7 and the figures can be
-checked without rerunning the simulation. `sim/results_sim/stage2/` and `sim/results_sim/stage3/` hold
-the summaries written by the two follow-up scripts.
 
+`results/` holds the simulation summaries (`main/`, `rare/`, `bias_n/`, `sensitivity/` and `heavy/`,
+the study with a Cauchy-distributed covariate) written by `sim/sim_summarise.R`, with the
+`sessionInfo()` output of each run, so that §7 and the figures can be checked without rerunning the
+simulation. `sim/results_sim/stage2/` and `sim/results_sim/stage3/` hold the summaries written by the
+two follow-up scripts, which need the raw replicates (one RDS file per setting) in `sim/results/`.
+The raw replicates are not in this repository because of their size and are available from the author.
 
 Seeds: `R/sec4_search.R` uses seed 2026, with a separate seed for each data set so that the counts do
 not depend on the number of worker processes. The simulation uses `base_seed = 20261124` plus the index of
